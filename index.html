@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Lumira | لوميرا للعطور الفاخرة</title>
+  <meta name="description" content="متجر لوميرا للعطور الفاخرة - عطور تعبّر عن حضورك بثبات يدوم طويلاً وزيوت فرنسية أصلية." />
+
+  <!-- خطوط Google Fonts: Zain للعناوين، Tajawal للنصوص، Cormorant Garamond للوجو -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Tajawal:wght@400;500;700;800&family=Zain:wght@400;700;800&display=swap" rel="stylesheet" />
+
+  <!-- مكتبة Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- إعدادات الألوان والخطوط لـ Tailwind وربطها بمتغيرات الهوية البصرية -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Zain', 'Tajawal', 'sans-serif'],
+            sans: ['Tajawal', 'sans-serif'],
+            serifLogo: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- متغيرات الهوية البصرية الدقيقة لبراند Lumira (الوضع الفاتح والداكن) -->
+  <style>
+    :root {
+      --bg: #fafaf3;
+      --surface: #FFFFFF;
+      --accent-light: #f1f3d0;
+      --accent-lime: #c9d14a;
+      --primary-dark: #3f5c33;
+      --primary-olive: #6b8e4e;
+      --highlight-amber: #f4a340;
+      --border: #e3e7d6;
+      --text-muted: #6b7280;
+      --text-main: #232830;
+      --btn-primary-text: #FFFFFF;
+      --btn-hover-bg: #3f5c33;
+      --card-header-from: #6b8e4e;
+      --card-header-to: #4d6d37;
+      --glass-bg: rgba(250, 250, 243, 0.88);
+    }
+
+    html.dark {
+      --bg: #10140c;
+      --surface: #1A2013;
+      --accent-light: #313827;
+      --accent-lime: #d8e15c;
+      --primary-dark: #4b6b36;
+      --primary-olive: #9cc24c;
+      --highlight-amber: #f4a340;
+      --border: #2c3322;
+      --text-muted: #a7b08c;
+      --text-main: #F1F4E7;
+      --btn-primary-text: #10140c;
+      --btn-hover-bg: #d8e15c;
+      --card-header-from: #55743c;
+      --card-header-to: #3a5128;
+      --glass-bg: rgba(16, 20, 12, 0.88);
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: 'Tajawal', sans-serif;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* تطبيق خط Zain على العناوين وأسماء العطور */
+    .font-display {
+      font-family: 'Zain', 'Tajawal', sans-serif;
+    }
+
+    /* تصميم اللوجو الرسمي لبراند Lumira */
+    .lumira-logo {
+      background-color: #6b8e4e;
+      color: #FFFFFF;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      letter-spacing: 0.03em;
+      line-height: 1;
+    }
+
+    /* الزر الأساسي بنفس حالات الـ Design System (عادي - Hover - Pressed) */
+    .btn-primary {
+      background-color: var(--primary-olive);
+      color: var(--btn-primary-text);
+      transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    .btn-primary:hover {
+      background-color: var(--btn-hover-bg);
+    }
+    .btn-primary:active {
+      background-color: var(--highlight-amber);
+      color: #10140c;
+      transform: scale(0.98);
+    }
+
+    /* الزر الثانوي */
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--text-main);
+      border: 1.5px solid var(--primary-olive);
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    }
+    .btn-secondary:hover {
+      background-color: var(--accent-light);
+    }
+    .btn-secondary:active {
+      border-color: var(--highlight-amber);
+      transform: scale(0.98);
+    }
+
+    /* تأثير ناعم لأشرطة النسب المئوية */
+    .progress-fill {
+      transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* إخفاء شريط التمرير في فلاتر الأقسام على الموبايل */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* حركة ظهور Toast */
+    @keyframes slideUpFade {
+      from {
+        opacity: 0;
+        transform: translate(-50%, 16px);
+      }
+      to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+    }
+    .toast-animate {
+      animation: slideUpFade 0.28s ease forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col overflow-x-hidden selection:bg-[var(--accent-lime)] selection:text-[#10140c]">
+
+  <!-- ==================== 1. الشريط العلوي (Navbar) ==================== -->
+  <header class="sticky top-0 z-40 border-b border-[var(--border)] backdrop-blur-md transition-colors duration-300" style="background-color: var(--glass-bg);">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- شعار Lumira -->
+      <a href="#top" class="flex items-center gap-2.5 group focus:outline-none" aria-label="الرئيسية - لوميرا">
+        <span class="lumira-logo px-3.5 py-2 rounded-xl text-2xl font-semibold shadow-sm transition-transform duration-200 group-hover:scale-[1.03]">
+          Lumira
+        </span>
+        <span class="hidden sm:inline-block text-xs font-medium text-[var(--text-muted)] border-r border-[var(--border)] pr-2.5">
+          عطور فاخرة
+        </span>
+      </a>
+
+      <!-- روابط سريعة للشاشات المتوسطة والكبيرة -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-[var(--text-muted)]">
+        <a href="#collection" class="hover:text-[var(--text-main)] transition-colors">المجموعة</a>
+        <a href="#features" class="hover:text-[var(--text-main)] transition-colors">لماذا لوميرا؟</a>
+        <a href="#footer-contact" class="hover:text-[var(--text-main)] transition-colors">تواصل معنا</a>
+      </nav>
+
+      <!-- أزرار التحكم: تبديل الوضع (فاتح/داكن) + سلة المشتريات -->
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <!-- زر تبديل Light / Dark Mode -->
+        <button
+          id="themeToggleBtn"
+          type="button"
+          class="w-11 h-11 rounded-xl border border-[var(--border)] bg-[var(--surface)] flex items-center justify-center text-[var(--text-main)] hover:border-[var(--primary-olive)] transition-all active:scale-95"
+          aria-label="تبديل الوضع الليلي والنهاري"
+          title="تبديل الوضع الليلي والنهاري"
+        >
+          <!-- أيقونة القمر (تظهر في الوضع الفاتح) -->
+          <svg id="moonIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+          </svg>
+          <!-- أيقونة الشمس (تظهر في الوضع الداكن) -->
+          <svg id="sunIcon" class="w-5 h-5 hidden text-[var(--accent-lime)]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4" />
+            <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
+          </svg>
+        </button>
+
+        <!-- زر سلة المشتريات -->
+        <button
+          id="openCartBtn"
+          type="button"
+          class="relative h-11 px-3.5 sm:px-4 rounded-xl btn-primary flex items-center gap-2 font-bold text-sm shadow-sm"
+          aria-label="فتح سلة المشتريات"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span class="hidden xs:inline sm:inline">السلة</span>
+          <span
+            id="cartCountBadge"
+            class="min-w-[22px] h-[22px] px-1.5 rounded-full bg-[var(--highlight-amber)] text-[#10140c] text-xs font-extrabold flex items-center justify-center transition-transform"
+          >
+            0
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="flex-1">
+
+    <!-- ==================== 2. الواجهة الرئيسية (Hero Section) ==================== -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-5 sm:pt-8 pb-6">
+      <div class="relative overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--accent-light)] px-5 py-10 sm:px-10 sm:py-14 md:py-16 transition-colors duration-300">
+        <!-- لمسات ضوئية ناعمة في الخلفية -->
+        <div class="pointer-events-none absolute -top-20 -left-20 w-64 h-64 rounded-full opacity-35 blur-3xl" style="background-color: var(--accent-lime);"></div>
+        <div class="pointer-events-none absolute -bottom-24 -right-16 w-72 h-72 rounded-full opacity-25 blur-3xl" style="background-color: var(--primary-olive);"></div>
+
+        <div class="relative z-10 max-w-2xl mx-auto text-center flex flex-col items-center">
+          <!-- شارة صغيرة فوق اللوجو -->
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[var(--surface)] text-[var(--primary-olive)] border border-[var(--border)] mb-5 shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-[var(--highlight-amber)]"></span>
+            إصدارات مميزة بزيوت فرنسية أصلية
+          </span>
+
+          <!-- شعار Lumira الكبير -->
+          <div class="lumira-logo px-6 py-3 rounded-2xl text-4xl sm:text-5xl font-semibold shadow-md mb-5">
+            Lumira
+          </div>
+
+          <!-- العنوان الرئيسي -->
+          <h1 class="font-display text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-[var(--text-main)] leading-[1.15] mb-4">
+            عطور تعبّر عن حضورك
+          </h1>
+
+          <!-- النص التعريفي -->
+          <p class="text-base sm:text-lg text-[var(--text-muted)] max-w-xl leading-relaxed mb-8">
+            توليفات عطرية متوازنة صُممت لتترك أثراً لا يُنسى في كل مكان. اختر عطرك المفضل واطلبه مباشرة بكل سهولة مع الدفع عند الاستلام.
+          </p>
+
+          <!-- أزرار الإجراءات (CTAs) -->
+          <div class="w-full sm:w-auto flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
+            <a
+              href="#collection"
+              class="btn-primary h-12 px-7 rounded-2xl font-bold text-base flex items-center justify-center gap-2 shadow-sm"
+            >
+              <span>تصفح المجموعة</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </a>
+            <button
+              id="heroWhatsappBtn"
+              type="button"
+              class="btn-secondary h-12 px-7 rounded-2xl font-bold text-base flex items-center justify-center gap-2 bg-[var(--surface)]/70"
+            >
+              <svg class="w-5 h-5 text-[var(--primary-olive)]" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M20.52 3.48A11.86 11.86 0 0012.05 0C5.5 0 .16 5.33.16 11.89c0 2.1.55 4.14 1.59 5.95L0 24l6.33-1.66a11.86 11.86 0 005.72 1.46h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.43-8.42zm-8.47 18.3h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.84 9.84 0 01-1.51-5.24c0-5.44 4.43-9.87 9.88-9.87 2.64 0 5.12 1.03 6.98 2.9a9.82 9.82 0 012.89 6.98c0 5.45-4.43 9.88-9.84 9.88zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+              </svg>
+              <span>تواصل معنا واتساب</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. شريط المميزات (Feature Strip) ==================== -->
+    <section id="features" class="max-w-6xl mx-auto px-4 sm:px-6 pb-8">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <!-- ميزة 1 -->
+        <div class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3.5 sm:p-4 flex items-center gap-3">
+          <div class="w-10 h-10 shrink-0 rounded-xl bg-[var(--accent-light)] text-[var(--primary-olive)] flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <div>
+            <p class="font-display font-bold text-base text-[var(--text-main)] leading-tight">ثبات يدوم طويلاً</p>
+            <p class="text-xs text-[var(--text-muted)] mt-0.5">تركيز عالي ويدوم معك</p>
+          </div>
+        </div>
+
+        <!-- ميزة 2 -->
+        <div class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3.5 sm:p-4 flex items-center gap-3">
+          <div class="w-10 h-10 shrink-0 rounded-xl bg-[var(--accent-light)] text-[var(--primary-olive)] flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+            </svg>
+          </div>
+          <div>
+            <p class="font-display font-bold text-base text-[var(--text-main)] leading-tight">زيوت فرنسية أصلية</p>
+            <p class="text-xs text-[var(--text-muted)] mt-0.5">نقاء وجودة مضمونة</p>
+          </div>
+        </div>
+
+        <!-- ميزة 3 -->
+        <div class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3.5 sm:p-4 flex items-center gap-3">
+          <div class="w-10 h-10 shrink-0 rounded-xl bg-[var(--accent-light)] text-[var(--primary-olive)] flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0" />
+            </svg>
+          </div>
+          <div>
+            <p class="font-display font-bold text-base text-[var(--text-main)] leading-tight">شحن لجميع المحافظات</p>
+            <p class="text-xs text-[var(--text-muted)] mt-0.5">توصيل سريع لباب البيت</p>
+          </div>
+        </div>
+
+        <!-- ميزة 4 -->
+        <div class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3.5 sm:p-4 flex items-center gap-3">
+          <div class="w-10 h-10 shrink-0 rounded-xl bg-[var(--accent-light)] text-[var(--primary-olive)] flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <div>
+            <p class="font-display font-bold text-base text-[var(--text-main)] leading-tight">دفع عند الاستلام</p>
+            <p class="text-xs text-[var(--text-muted)] mt-0.5">اطلب بأمان وبدون تعقيد</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. كتالوج العطور (Product Catalog) ==================== -->
+    <section id="collection" class="max-w-6xl mx-auto px-4 sm:px-6 pb-16">
+      <!-- عنوان القسم وفلاتر التصنيف -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="text-xs font-bold text-[var(--primary-olive)] tracking-wide">مجموعة لوميرا</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-[var(--text-main)] mt-0.5">
+            اختر عطرك المفضل
+          </h2>
+        </div>
+
+        <!-- أزرار الفلترة -->
+        <div id="categoryFilters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" role="tablist" aria-label="تصفية العطور حسب الفئة">
+          <button type="button" data-category="الكل" class="filter-pill shrink-0 px-4 py-2 rounded-full text-sm font-bold transition-all border">
+            الكل
+          </button>
+          <button type="button" data-category="رجالي" class="filter-pill shrink-0 px-4 py-2 rounded-full text-sm font-bold transition-all border">
+            رجالي
+          </button>
+          <button type="button" data-category="حريمي" class="filter-pill shrink-0 px-4 py-2 rounded-full text-sm font-bold transition-all border">
+            حريمي
+          </button>
+          <button type="button" data-category="للجنسين" class="filter-pill shrink-0 px-4 py-2 rounded-full text-sm font-bold transition-all border">
+            للجنسين
+          </button>
+        </div>
+      </div>
+
+      <!-- شبكة عرض كروت العطور (يتم توليدها ديناميكياً من PRODUCTS) -->
+      <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-5 sm:gap-6">
+        <!-- يتم تعبئة الكروت هنا بواسطة JavaScript -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== 5. التذييل (Footer) ==================== -->
+  <footer id="footer-contact" class="border-t border-[var(--border)] bg-[var(--surface)] transition-colors duration-300">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-right">
+        <!-- الهوية -->
+        <div class="flex flex-col items-center md:items-start gap-2.5">
+          <span class="lumira-logo px-4 py-2 rounded-xl text-2xl font-semibold">Lumira</span>
+          <p class="text-sm text-[var(--text-muted)] max-w-sm">
+            عطور تعبّر عن حضورك — نجمع بين فخامة الزيوت الفرنسية وثبات يدوم معك طوال اليوم.
+          </p>
+        </div>
+
+        <!-- روابط التواصل -->
+        <div class="flex items-center gap-3">
+          <a
+            id="footerWhatsappLink"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="h-11 px-4 rounded-xl border border-[var(--border)] bg-[var(--bg)] hover:border-[var(--primary-olive)] flex items-center gap-2 text-sm font-bold text-[var(--text-main)] transition-colors"
+            aria-label="تواصل عبر واتساب"
+          >
+            <svg class="w-5 h-5 text-[var(--primary-olive)]" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M20.52 3.48A11.86 11.86 0 0012.05 0C5.5 0 .16 5.33.16 11.89c0 2.1.55 4.14 1.59 5.95L0 24l6.33-1.66a11.86 11.86 0 005.72 1.46h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.43-8.42zm-8.47 18.3h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.84 9.84 0 01-1.51-5.24c0-5.44 4.43-9.87 9.88-9.87 2.64 0 5.12 1.03 6.98 2.9a9.82 9.82 0 012.89 6.98c0 5.45-4.43 9.88-9.84 9.88zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+            </svg>
+            <span>واتساب</span>
+          </a>
+
+          <a
+            id="footerInstagramLink"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="h-11 px-4 rounded-xl border border-[var(--border)] bg-[var(--bg)] hover:border-[var(--primary-olive)] flex items-center gap-2 text-sm font-bold text-[var(--text-main)] transition-colors"
+            aria-label="حساب إنستجرام"
+          >
+            <svg class="w-5 h-5 text-[var(--highlight-amber)]" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+            <span>إنستجرام</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-[var(--border)] flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[var(--text-muted)]">
+        <p>© <span id="currentYear">2026</span> Lumira Perfumes. جميع الحقوق محفوظة.</p>
+        <p>الأسعار بالجنيه المصري (ج.م) — الشحن متاح لكل محافظات مصر</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== 6. نافذة تفاصيل العطر (Perfume Details Modal) ==================== -->
+  <div id="detailsModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <!-- خلفية معتمة -->
+    <div id="detailsBackdrop" class="fixed inset-0 bg-black/60 backdrop-blur-xs transition-opacity"></div>
+
+    <!-- محتوى النافذة -->
+    <div class="relative z-10 w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-2xl">
+      <!-- زر الإغلاق -->
+      <button
+        id="closeDetailsBtn"
+        type="button"
+        class="absolute top-3.5 right-3.5 z-20 w-9 h-9 rounded-full bg-black/30 text-white hover:bg-black/50 flex items-center justify-center transition-colors"
+        aria-label="إغلاق التفاصيل"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <!-- محتوى العطر يتم حقنه ديناميكياً -->
+      <div id="detailsModalContent"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 7. سلة المشتريات والطلب عبر واتساب (Slide-over Cart Drawer) ==================== -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <!-- خلفية معتمة -->
+    <div id="cartBackdrop" class="fixed inset-0 bg-black/60 backdrop-blur-xs transition-opacity opacity-0"></div>
+
+    <!-- جسم الدرج الجانبي -->
+    <aside
+      id="cartPanel"
+      class="fixed top-0 left-0 h-full w-full max-w-md bg-[var(--surface)] border-r border-[var(--border)] shadow-2xl flex flex-col transform -translate-x-full transition-transform duration-300 ease-out"
+    >
+      <!-- رأس السلة -->
+      <div class="px-5 py-4 border-b border-[var(--border)] flex items-center justify-between bg-[var(--bg)]">
+        <div class="flex items-center gap-2.5">
+          <h2 id="cartTitle" class="font-display text-2xl font-extrabold text-[var(--text-main)]">سلة المشتريات</h2>
+          <span id="cartDrawerCount" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[var(--accent-light)] text-[var(--primary-olive)]">
+            0 منتجات
+          </span>
+        </div>
+        <button
+          id="closeCartBtn"
+          type="button"
+          class="w-10 h-10 rounded-xl border border-[var(--border)] bg-[var(--surface)] flex items-center justify-center text-[var(--text-main)] hover:border-[var(--primary-olive)] transition-colors"
+          aria-label="إغلاق السلة"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- المحتوى القابل للتمرير (المنتجات + فورم بيانات الشحن) -->
+      <div class="flex-1 overflow-y-auto px-5 py-4 space-y-5">
+        <!-- قائمة المنتجات المختارة -->
+        <div id="cartItemsContainer" class="space-y-3"></div>
+
+        <!-- ملخص السعر ونموذج إتمام الطلب (يظهر فقط لما يكون فيه منتجات) -->
+        <div id="checkoutSection" class="hidden space-y-5 pt-2 border-t border-[var(--border)]">
+          <!-- الإجمالي -->
+          <div class="rounded-2xl bg-[var(--accent-light)] p-4 flex items-center justify-between">
+            <div>
+              <p class="text-sm font-bold text-[var(--text-main)]">الإجمالي المطلوب</p>
+              <p class="text-xs text-[var(--text-muted)]">الدفع عند الاستلام + مصاريف الشحن حسب المحافظة</p>
+            </div>
+            <p id="cartTotalPrice" class="font-display text-2xl font-extrabold text-[var(--primary-olive)]">0 ج.م</p>
+          </div>
+
+          <!-- فورم بيانات العميل -->
+          <form id="checkoutForm" class="space-y-3.5" novalidate>
+            <h3 class="font-display text-xl font-bold text-[var(--text-main)]">بيانات التوصيل</h3>
+
+            <!-- رسالة خطأ داخلية (بديل alert) -->
+            <div id="formErrorBox" class="hidden rounded-xl border border-[var(--highlight-amber)] bg-[var(--highlight-amber)]/15 px-3.5 py-2.5 text-sm font-medium text-[var(--text-main)]"></div>
+
+            <div>
+              <label for="customerName" class="block text-xs font-bold text-[var(--text-muted)] mb-1.5">الاسم الكامل *</label>
+              <input
+                id="customerName"
+                type="text"
+                required
+                placeholder="مثال: أحمد محمد"
+                class="w-full h-11 px-3.5 rounded-xl border border-[var(--border)] bg-[var(--bg)] text-[var(--text-main)] text-sm focus:outline-none focus:border-[var(--primary-olive)] transition-colors"
+              />
+            </div>
+
+            <div>
+              <label for="customerPhone" class="block text-xs font-bold text-[var(--text-muted)] mb-1.5">رقم الموبايل (واتساب أو اتصال) *</label>
+              <input
+                id="customerPhone"
+                type="tel"
+                dir="ltr"
+                required
+                placeholder="01XXXXXXXXX"
+                class="w-full h-11 px-3.5 rounded-xl border border-[var(--border)] bg-[var(--bg)] text-[var(--text-main)] text-sm text-right focus:outline-none focus:border-[var(--primary-olive)] transition-colors"
+              />
+            </div>
+
+            <div>
+              <label for="customerAddress" class="block text-xs font-bold text-[var(--text-muted)] mb-1.5">المحافظة والعنوان بالتفصيل *</label>
+              <textarea
+                id="customerAddress"
+                rows="2"
+                required
+                placeholder="مثال: القاهرة - مدينة نصر - شارع عباس العقاد عمارة..."
+                class="w-full p-3.5 rounded-xl border border-[var(--border)] bg-[var(--bg)] text-[var(--text-main)] text-sm focus:outline-none focus:border-[var(--primary-olive)] transition-colors resize-none"
+              ></textarea>
+            </div>
+
+            <div>
+              <label for="customerNotes" class="block text-xs font-bold text-[var(--text-muted)] mb-1.5">ملاحظات إضافية (اختياري)</label>
+              <input
+                id="customerNotes"
+                type="text"
+                placeholder="مثال: تغليف هدية أو ميعاد مناسب للاستلام"
+                class="w-full h-11 px-3.5 rounded-xl border border-[var(--border)] bg-[var(--bg)] text-[var(--text-main)] text-sm focus:outline-none focus:border-[var(--primary-olive)] transition-colors"
+              />
+            </div>
+
+            <!-- زر إرسال الأوردر على واتساب -->
+            <button
+              type="submit"
+              class="w-full h-12 rounded-2xl btn-primary font-bold text-base flex items-center justify-center gap-2 shadow-md mt-2"
+            >
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M20.52 3.48A11.86 11.86 0 0012.05 0C5.5 0 .16 5.33.16 11.89c0 2.1.55 4.14 1.59 5.95L0 24l6.33-1.66a11.86 11.86 0 005.72 1.46h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.43-8.42zm-8.47 18.3h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.84 9.84 0 01-1.51-5.24c0-5.44 4.43-9.87 9.88-9.87 2.64 0 5.12 1.03 6.98 2.9a9.82 9.82 0 012.89 6.98c0 5.45-4.43 9.88-9.84 9.88zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+              </svg>
+              <span>إتمام الطلب عبر واتساب</span>
+            </button>
+
+            <!-- زر مساعد لنسخ تفاصيل الأوردر -->
+            <button
+              id="copyOrderBtn"
+              type="button"
+              class="w-full h-10 rounded-xl btn-secondary text-xs font-bold flex items-center justify-center gap-1.5"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              <span>أو انسخ رسالة الطلب لإرسالها يدوياً</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ==================== 8. إشعار Toast منبثق ==================== -->
+  <div
+    id="toastContainer"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] pointer-events-none hidden"
+    role="status"
+    aria-live="polite"
+  >
+    <div id="toastBox" class="toast-animate px-4 py-3 rounded-2xl bg-[#1A2013] text-[#F1F4E7] border border-[#4b6b36] shadow-xl flex items-center gap-2.5 text-sm font-bold whitespace-nowrap">
+      <span class="w-2.5 h-2.5 rounded-full bg-[#c9d14a]"></span>
+      <span id="toastMessage">تمت الإضافة للسلة</span>
+    </div>
+  </div>
+
+  <!-- ==================== 9. الكود البرمجي وإعدادات المتجر ==================== -->
+  <script>
+    /**
+     * =========================================================================
+     * 1) إعدادات متجر Lumira — عدّل بياناتك هنا بسهولة
+     * =========================================================================
+     * - whatsappNumber: اكتب رقمك بكود الدولة (مصر 20) بدون علامة + أو مسافات
+     *   مثال: "201012345678"
+     * - instagramUrl: لينك صفحة الإنستجرام بتاعتك
+     */
+    const STORE_CONFIG = {
+      brandName: "Lumira | لوميرا",
+      currency: "ج.م",
+      whatsappNumber: "201000000000", // <-- غيّر الرقم ده برقم الواتساب الخاص بك
+      instagramUrl: "https://instagram.com/", // <-- حط لينك إنستجرام البراند هنا
+      defaultGreeting: "أهلاً لوميرا، حابب أستفسر عن العطور المتاحة حالياً.",
+    };
+
+    /**
+     * =========================================================================
+     * 2) قائمة العطور — عدّل الأسماء والأسعار والنسب أو أضف عطور جديدة هنا
+     * =========================================================================
+     * - imageUrl: لو معاك رابط صورة حقيقية للعطر حطه بين العلامتين ""،
+     *   ولو سبته فاضي "" هيظهر تصميم زجاجة Lumira الأنيق تلقائياً.
+     * - badgeType: "amber" للشارة العنبري (الأكثر مبيعاً / الأحدث) أو "olive" للخضراء (جديد)
+     * - longevity: نسبة درجة الثبات (من 0 إلى 100)
+     * - projection: نسبة قوة الفوحان (من 0 إلى 100)
+     * - stockRemaining: نسبة الكمية المتبقية (لو 30% أو أقل بتتلون بالعنبري للتنبيه)
+     */
+    const PRODUCTS = [
+      {
+        id: "lumira-oud-royal",
+        nameAr: "لوميرا عود رويال",
+        nameEn: "Lumira Oud Royal",
+        category: "رجالي",
+        size: "50 مل",
+        price: 650,
+        badge: "الأكثر مبيعاً",
+        badgeType: "amber",
+        shortNotes: "عود كمبودي، عنبر دافئ، فانيليا مدغشقر",
+        description: "عطر شرقي فخم يجمع بين عمق العود الكمبودي ودفء العنبر مع لمسة ناعمة من فانيليا مدغشقر، مثالي للسهرات والمناسبات الخاصة.",
+        pyramid: {
+          top: "زعفران، برغموت إيطالي",
+          heart: "عود كمبودي فاخر، ورد طائفي",
+          base: "عنبر دافئ، فانيليا مدغشقر، خشب الصندل",
+        },
+        longevity: 92,
+        projection: 85,
+        stockRemaining: 30,
+        liquidColor: "#c88a36", // لون السائل داخل رسمة الزجاجة
+        imageUrl: "", // <-- اختياري: حط لينك صورة حقيقية للعطر هنا لو حبيت
+      },
+      {
+        id: "velvet-amber",
+        nameAr: "فيلفيت عنبر",
+        nameEn: "Velvet Amber",
+        category: "للجنسين",
+        size: "50 مل",
+        price: 590,
+        badge: "الأحدث",
+        badgeType: "amber",
+        shortNotes: "زعفران، عنبر أبيض، خشب الأرز",
+        description: "توليفة مخملية ساحرة تناسب الجنسين، تمنحك حضوراً راقياً ومتوازناً من أول رشة بفضل مزيج الزعفران والعنبر الأبيض النقي.",
+        pyramid: {
+          top: "زعفران فاخر، ياسمين ناعم",
+          heart: "عنبر أبيض، خشب العنبر",
+          base: "خشب الأرز، مسك نقي",
+        },
+        longevity: 88,
+        projection: 80,
+        stockRemaining: 65,
+        liquidColor: "#d6a44e",
+        imageUrl: "",
+      },
+      {
+        id: "jardin-lumira",
+        nameAr: "جاردن لوميرا",
+        nameEn: "Jardin Lumira",
+        category: "حريمي",
+        size: "50 مل",
+        price: 550,
+        badge: "جديد",
+        badgeType: "olive",
+        shortNotes: "ياسمين، برغموت، مسك أبيض ناعم",
+        description: "عطر أنثوي منعش مستوحى من حدائق الصباح، يجمع بين إشراقة البرغموت ونعومة الياسمين فوق قاعدة حريرية من المسك الأبيض.",
+        pyramid: {
+          top: "برغموت منعش، زهر البرتقال",
+          heart: "ياسمين أبيض، ورد دمشقي",
+          base: "مسك أبيض ناعم، خشب الكشمير",
+        },
+        longevity: 82,
+        projection: 75,
+        stockRemaining: 70,
+        liquidColor: "#cfd87c",
+        imageUrl: "",
+      },
+      {
+        id: "citrus-noir",
+        nameAr: "سيتروس نوار",
+        nameEn: "Citrus Noir",
+        category: "رجالي",
+        size: "50 مل",
+        price: 520,
+        badge: "الأكثر مبيعاً",
+        badgeType: "amber",
+        shortNotes: "جريب فروت، فلفل وردي، باتشولي",
+        description: "انطلاقة حيوية ومنعشة للجريئين؛ يبدأ بانتعاش الجريب فروت ولمسة الفلفل الوردي الحارة ويستقر على قاعدة رجولية من الباتشولي.",
+        pyramid: {
+          top: "جريب فروت، ليمون صقلي، نعناع",
+          heart: "فلفل وردي، زنجبيل، جوزة الطيب",
+          base: "باتشولي، نجيل الهند، أخشاب جافة",
+        },
+        longevity: 78,
+        projection: 84,
+        stockRemaining: 20,
+        liquidColor: "#9eb368",
+        imageUrl: "",
+      },
+    ];
+
+    // =========================================================================
+    // 3) حالة التطبيق (التصنيف المختار + السلة + الوضع الفاتح/الداكن)
+    // =========================================================================
+    let activeCategory = "الكل";
+    let cart = [];
+    let toastTimer = null;
+
+    // تحميل السلة المحفوظة بأمان
+    function loadCartFromStorage() {
+      try {
+        const saved = localStorage.getItem("lumira_cart");
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) {
+            cart = parsed.filter(item => PRODUCTS.some(p => p.id === item.id) && item.qty > 0);
+          }
+        }
+      } catch (err) {
+        console.warn("تعذر قراءة السلة المحفوظة:", err);
+        cart = [];
+      }
+    }
+
+    function saveCartToStorage() {
+      try {
+        localStorage.setItem("lumira_cart", JSON.stringify(cart));
+      } catch (err) {
+        console.warn("تعذر حفظ السلة:", err);
+      }
+    }
+
+    // =========================================================================
+    // 4) إدارة الوضع الفاتح والداكن (Light / Dark Mode)
+    // =========================================================================
+    function initTheme() {
+      const htmlEl = document.documentElement;
+      const moonIcon = document.getElementById("moonIcon");
+      const sunIcon = document.getElementById("sunIcon");
+
+      let savedTheme = "light";
+      try {
+        savedTheme = localStorage.getItem("lumira_theme") || "light";
+      } catch (e) {
+        savedTheme = "light";
+      }
+
+      function applyTheme(theme) {
+        if (theme === "dark") {
+          htmlEl.classList.add("dark");
+          moonIcon.classList.add("hidden");
+          sunIcon.classList.remove("hidden");
+        } else {
+          htmlEl.classList.remove("dark");
+          moonIcon.classList.remove("hidden");
+          sunIcon.classList.add("hidden");
+        }
+        try {
+          localStorage.setItem("lumira_theme", theme);
+        } catch (e) {}
+      }
+
+      applyTheme(savedTheme);
+
+      document.getElementById("themeToggleBtn").addEventListener("click", () => {
+        const isDark = htmlEl.classList.contains("dark");
+        applyTheme(isDark ? "light" : "dark");
+      });
+    }
+
+    // =========================================================================
+    // 5) رسم زجاجة العطر الاحترافية (SVG) مع دعم الصور الخارجية لو أُضيفت لاحقاً
+    // =========================================================================
+    function buildBottleSVG(product) {
+      return `
+        <svg viewBox="0 0 220 200" class="w-40 h-36 sm:w-44 sm:h-40 drop-shadow-xl transition-transform duration-300 group-hover:scale-105" aria-hidden="true">
+          <defs>
+            <linearGradient id="glass-${product.id}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.45" />
+              <stop offset="50%" stop-color="#f1f3d0" stop-opacity="0.18" />
+              <stop offset="100%" stop-color="#10140c" stop-opacity="0.22" />
+            </linearGradient>
+            <linearGradient id="cap-${product.id}" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#232830" />
+              <stop offset="40%" stop-color="#3f4736" />
+              <stop offset="100%" stop-color="#141810" />
+            </linearGradient>
+            <linearGradient id="liq-${product.id}" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="${product.liquidColor}" stop-opacity="0.72" />
+              <stop offset="100%" stop-color="${product.liquidColor}" stop-opacity="0.95" />
+            </linearGradient>
+          </defs>
+
+          <!-- ظل ناعم تحت الزجاجة -->
+          <ellipse cx="110" cy="184" rx="52" ry="8" fill="#10140c" opacity="0.28" />
+
+          <!-- الغطاء الفاخر -->
+          <rect x="89" y="18" width="42" height="30" rx="5" fill="url(#cap-${product.id})" />
+          <rect x="93" y="21" width="6" height="24" rx="2" fill="#ffffff" opacity="0.14" />
+          <!-- عنق الزجاجة الذهبي -->
+          <rect x="96" y="48" width="28" height="11" rx="2" fill="#d8b96a" />
+          <rect x="96" y="48" width="28" height="3" fill="#fff4d2" opacity="0.55" />
+
+          <!-- جسم الزجاجة الخارجي -->
+          <rect x="58" y="59" width="104" height="122" rx="16" fill="url(#glass-${product.id})" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1.6" />
+
+          <!-- السائل العطري داخل الزجاجة -->
+          <rect x="64" y="75" width="92" height="98" rx="11" fill="url(#liq-${product.id})" />
+
+          <!-- لمعة الزجاج الجانبية -->
+          <rect x="67" y="67" width="8" height="104" rx="4" fill="#ffffff" opacity="0.28" />
+          <rect x="147" y="69" width="4" height="100" rx="2" fill="#ffffff" opacity="0.16" />
+
+          <!-- ملصق Lumira الرسمي على الزجاجة -->
+          <rect x="75" y="92" width="70" height="58" rx="7" fill="#fafaf3" stroke="#e3e7d6" stroke-width="1" />
+          <rect x="82" y="101" width="56" height="20" rx="4" fill="#6b8e4e" />
+          <text x="110" y="115" text-anchor="middle" fill="#ffffff" font-family="'Cormorant Garamond', Georgia, serif" font-size="13.5" font-weight="700" letter-spacing="0.5">Lumira</text>
+          <text x="110" y="133" text-anchor="middle" fill="#3f5c33" font-family="Tajawal, sans-serif" font-size="7.2" font-weight="700">EAU DE PARFUM</text>
+          <text x="110" y="143" text-anchor="middle" fill="#6b7280" font-family="Tajawal, sans-serif" font-size="6.8">${product.size}</text>
+        </svg>
+      `;
+    }
+
+    function buildProductVisual(product) {
+      if (product.imageUrl && product.imageUrl.trim() !== "") {
+        return `
+          <img
+            src="${product.imageUrl}"
+            alt="${product.nameAr}"
+            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div class="hidden w-full h-full items-center justify-center">
+            ${buildBottleSVG(product)}
+          </div>
+        `;
+      }
+      return buildBottleSVG(product);
+    }
+
+    // =========================================================================
+    // 6) بناء شريط النسبة المئوية (الثبات / الفوحان / الكمية المتبقية)
+    // =========================================================================
+    function buildMetricBar(label, value, isStock = false) {
+      const safeVal = Math.max(0, Math.min(100, Number(value) || 0));
+      const isLowStock = isStock && safeVal <= 30;
+      const barColor = isLowStock ? "var(--highlight-amber)" : "var(--primary-olive)";
+      const textHighlight = isLowStock ? "text-[var(--highlight-amber)]" : "text-[var(--text-main)]";
+
+      return `
+        <div class="space-y-1">
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-[var(--text-muted)] font-medium">${label}${isLowStock ? ' (كمية محدودة)' : ''}</span>
+            <span class="font-bold tabular-nums ${textHighlight}">${safeVal}%</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-[var(--border)] overflow-hidden">
+            <div
+              class="progress-fill h-full rounded-full"
+              style="width: ${safeVal}%; background-color: ${barColor};"
+            ></div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 7) عرض الكتالوج والفلاتر
+    // =========================================================================
+    function renderFilterButtons() {
+      const buttons = document.querySelectorAll(".filter-pill");
+      buttons.forEach(btn => {
+        const isActive = btn.dataset.category === activeCategory;
+        if (isActive) {
+          btn.style.backgroundColor = "var(--primary-olive)";
+          btn.style.color = "var(--btn-primary-text)";
+          btn.style.borderColor = "var(--primary-olive)";
+        } else {
+          btn.style.backgroundColor = "var(--surface)";
+          btn.style.color = "var(--text-muted)";
+          btn.style.borderColor = "var(--border)";
+        }
+      });
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("productsGrid");
+      const filtered = activeCategory === "الكل"
+        ? PRODUCTS
+        : PRODUCTS.filter(p => p.category === activeCategory);
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-10 text-center">
+            <p class="font-display text-2xl font-bold text-[var(--text-main)]">لا توجد عطور في هذا القسم حالياً</p>
+            <p class="text-sm text-[var(--text-muted)] mt-1">جرب تصفح باقي الأقسام المتاحة.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(product => {
+        const badgeBg = product.badgeType === "amber" ? "var(--highlight-amber)" : "var(--primary-olive)";
+        const badgeText = product.badgeType === "amber" ? "#10140c" : "var(--btn-primary-text)";
+
+        return `
+          <article class="group rounded-3xl border border-[var(--border)] bg-[var(--surface)] overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col">
+            <!-- الجزء العلوي للكارت باللون الزيتوني الخاص بالهوية -->
+            <div
+              onclick="openDetailsModal('${product.id}')"
+              class="relative h-48 sm:h-52 flex items-center justify-center cursor-pointer overflow-hidden"
+              style="background: linear-gradient(135deg, var(--card-header-from), var(--card-header-to));"
+            >
+              <!-- إضاءة خلفية هادئة -->
+              <div class="pointer-events-none absolute w-40 h-40 rounded-full opacity-25 blur-2xl bg-[#f1f3d0]"></div>
+
+              <!-- الشارة في الزاوية العلوية اليسرى مثل التصميم تماماً -->
+              ${product.badge ? `
+                <span
+                  class="absolute top-3.5 left-3.5 z-10 px-3 py-1 rounded-full text-xs font-extrabold shadow-sm"
+                  style="background-color: ${badgeBg}; color: ${badgeText};"
+                >
+                  ${product.badge}
+                </span>
+              ` : ""}
+
+              <!-- تصنيف وحجم العطر في الزاوية اليمنى -->
+              <span class="absolute top-3.5 right-3.5 z-10 px-2.5 py-1 rounded-full text-[11px] font-bold bg-black/25 text-white backdrop-blur-xs">
+                ${product.category} • ${product.size}
+              </span>
+
+              <!-- شكل الزجاجة أو الصورة -->
+              ${buildProductVisual(product)}
+            </div>
+
+            <!-- تفاصيل الكارت السفلية -->
+            <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-4">
+              <div>
+                <!-- الاسم والسعر -->
+                <div class="flex items-start justify-between gap-3">
+                  <div class="cursor-pointer" onclick="openDetailsModal('${product.id}')">
+                    <h3 class="font-display text-2xl font-extrabold text-[var(--text-main)] leading-tight group-hover:text-[var(--primary-olive)] transition-colors">
+                      ${product.nameAr}
+                    </h3>
+                    <p class="text-xs font-medium text-[var(--text-muted)] tracking-wide mt-0.5">
+                      ${product.nameEn}
+                    </p>
+                  </div>
+                  <div class="text-left shrink-0">
+                    <span class="font-display text-2xl font-extrabold text-[var(--primary-olive)]">
+                      ${product.price}
+                    </span>
+                    <span class="text-xs font-bold text-[var(--text-muted)] mr-0.5">${STORE_CONFIG.currency}</span>
+                  </div>
+                </div>
+
+                <!-- المكونات المختصرة -->
+                <p class="text-sm text-[var(--text-muted)] mt-2.5 leading-relaxed">
+                  ${product.shortNotes}
+                </p>
+
+                <!-- الـ 3 مؤشرات (درجة الثبات - قوة الفوحان - الكمية المتبقية) -->
+                <div class="mt-4 pt-3.5 border-t border-[var(--border)] space-y-2.5">
+                  ${buildMetricBar("درجة الثبات", product.longevity, false)}
+                  ${buildMetricBar("قوة الفوحان", product.projection, false)}
+                  ${buildMetricBar("الكمية المتبقية", product.stockRemaining, true)}
+                </div>
+              </div>
+
+              <!-- أزرار الإجراء -->
+              <div class="grid grid-cols-3 gap-2.5 pt-1">
+                <button
+                  type="button"
+                  onclick="addToCart('${product.id}')"
+                  class="col-span-2 h-11 rounded-xl btn-primary font-bold text-sm flex items-center justify-center gap-1.5 shadow-xs"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                  </svg>
+                  <span>أضف للسلة</span>
+                </button>
+                <button
+                  type="button"
+                  onclick="openDetailsModal('${product.id}')"
+                  class="col-span-1 h-11 rounded-xl btn-secondary font-bold text-sm flex items-center justify-center"
+                >
+                  التفاصيل
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // 8) نافذة تفاصيل العطر والهرم العطري (Details Modal)
+    // =========================================================================
+    function openDetailsModal(productId) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+
+      const modal = document.getElementById("detailsModal");
+      const content = document.getElementById("detailsModalContent");
+      const badgeBg = product.badgeType === "amber" ? "var(--highlight-amber)" : "var(--primary-olive)";
+      const badgeText = product.badgeType === "amber" ? "#10140c" : "var(--btn-primary-text)";
+
+      content.innerHTML = `
+        <div
+          class="relative h-52 flex items-center justify-center overflow-hidden"
+          style="background: linear-gradient(135deg, var(--card-header-from), var(--card-header-to));"
+        >
+          ${product.badge ? `
+            <span
+              class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-xs font-extrabold"
+              style="background-color: ${badgeBg}; color: ${badgeText};"
+            >
+              ${product.badge}
+            </span>
+          ` : ""}
+          ${buildProductVisual(product)}
+        </div>
+
+        <div class="p-5 sm:p-6 space-y-5">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-[var(--accent-light)] text-[var(--primary-olive)] mb-1.5">
+                ${product.category} • ${product.size}
+              </span>
+              <h3 id="modalTitle" class="font-display text-3xl font-extrabold text-[var(--text-main)] leading-tight">
+                ${product.nameAr}
+              </h3>
+              <p class="text-xs text-[var(--text-muted)]">${product.nameEn}</p>
+            </div>
+            <div class="text-left shrink-0">
+              <p class="font-display text-3xl font-extrabold text-[var(--primary-olive)]">${product.price} <span class="text-sm">${STORE_CONFIG.currency}</span></p>
+            </div>
+          </div>
+
+          <p class="text-sm text-[var(--text-muted)] leading-relaxed">
+            ${product.description}
+          </p>
+
+          <!-- الهرم العطري -->
+          <div class="rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-4 space-y-2.5">
+            <h4 class="font-display text-lg font-bold text-[var(--text-main)]">الهرم العطري</h4>
+            <div class="grid grid-cols-1 gap-2 text-xs sm:text-sm">
+              <div class="flex items-start gap-2">
+                <span class="shrink-0 px-2 py-0.5 rounded-lg bg-[var(--accent-light)] text-[var(--primary-olive)] font-bold">المقدمة</span>
+                <span class="text-[var(--text-main)]">${product.pyramid.top}</span>
+              </div>
+              <div class="flex items-start gap-2">
+                <span class="shrink-0 px-2 py-0.5 rounded-lg bg-[var(--accent-light)] text-[var(--primary-olive)] font-bold">القلب</span>
+                <span class="text-[var(--text-main)]">${product.pyramid.heart}</span>
+              </div>
+              <div class="flex items-start gap-2">
+                <span class="shrink-0 px-2 py-0.5 rounded-lg bg-[var(--accent-light)] text-[var(--primary-olive)] font-bold">القاعدة</span>
+                <span class="text-[var(--text-main)]">${product.pyramid.base}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- المؤشرات الثلاثة -->
+          <div class="space-y-2.5">
+            ${buildMetricBar("درجة الثبات", product.longevity, false)}
+            ${buildMetricBar("قوة الفوحان", product.projection, false)}
+            ${buildMetricBar("الكمية المتبقية", product.stockRemaining, true)}
+          </div>
+
+          <!-- زر الإضافة للسلة -->
+          <button
+            type="button"
+            onclick="addToCart('${product.id}'); closeDetailsModal();"
+            class="w-full h-12 rounded-2xl btn-primary font-bold text-base flex items-center justify-center gap-2 shadow-sm"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+            <span>أضف للسلة — ${product.price} ${STORE_CONFIG.currency}</span>
+          </button>
+        </div>
+      `;
+
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeDetailsModal() {
+      const modal = document.getElementById("detailsModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+
+    // =========================================================================
+    // 9) إدارة سلة المشتريات (Cart Logic)
+    // =========================================================================
+    function addToCart(productId) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+
+      const existing = cart.find(item => item.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id: productId, qty: 1 });
+      }
+
+      saveCartToStorage();
+      updateCartUI();
+      showToast(`تم إضافة "${product.nameAr}" إلى السلة`);
+
+      // حركة خفيفة لعداد السلة
+      const badge = document.getElementById("cartCountBadge");
+      badge.classList.add("scale-125");
+      setTimeout(() => badge.classList.remove("scale-125"), 200);
+    }
+
+    function updateCartQty(productId, delta) {
+      const item = cart.find(i => i.id === productId);
+      if (!item) return;
+
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.id !== productId);
+      }
+
+      saveCartToStorage();
+      updateCartUI();
+    }
+
+    function removeFromCart(productId) {
+      cart = cart.filter(i => i.id !== productId);
+      saveCartToStorage();
+      updateCartUI();
+    }
+
+    function getCartTotals() {
+      let totalItems = 0;
+      let totalPrice = 0;
+      cart.forEach(item => {
+        const product = PRODUCTS.find(p => p.id === item.id);
+        if (product) {
+          totalItems += item.qty;
+          totalPrice += product.price * item.qty;
+        }
+      });
+      return { totalItems, totalPrice };
+    }
+
+    function updateCartUI() {
+      const { totalItems, totalPrice } = getCartTotals();
+
+      // تحديث العداد في الشريط العلوي والدرج
+      document.getElementById("cartCountBadge").textContent = totalItems;
+      document.getElementById("cartDrawerCount").textContent = `${totalItems} ${totalItems === 1 ? "منتج" : "منتجات"}`;
+      document.getElementById("cartTotalPrice").textContent = `${totalPrice} ${STORE_CONFIG.currency}`;
+
+      const itemsContainer = document.getElementById("cartItemsContainer");
+      const checkoutSection = document.getElementById("checkoutSection");
+
+      if (cart.length === 0) {
+        checkoutSection.classList.add("hidden");
+        itemsContainer.innerHTML = `
+          <div class="py-12 text-center space-y-3">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-[var(--accent-light)] text-[var(--primary-olive)] flex items-center justify-center">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+              </svg>
+            </div>
+            <p class="font-display text-2xl font-bold text-[var(--text-main)]">سلتك فارغة حالياً</p>
+            <p class="text-sm text-[var(--text-muted)]">تصفح مجموعة لوميرا واختر عطرك المفضل للبدء.</p>
+            <button
+              type="button"
+              onclick="closeCartDrawer()"
+              class="mt-2 px-5 h-10 rounded-xl btn-primary text-sm font-bold"
+            >
+              تصفح العطور
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      checkoutSection.classList.remove("hidden");
+      itemsContainer.innerHTML = cart.map(item => {
+        const product = PRODUCTS.find(p => p.id === item.id);
+        if (!product) return "";
+        const subtotal = product.price * item.qty;
+
+        return `
+          <div class="rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-3.5 flex items-center justify-between gap-3">
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="font-display text-lg font-bold text-[var(--text-main)] truncate">${product.nameAr}</h4>
+                <button
+                  type="button"
+                  onclick="removeFromCart('${product.id}')"
+                  class="text-[var(--text-muted)] hover:text-[var(--highlight-amber)] p-1 transition-colors"
+                  aria-label="حذف ${product.nameAr}"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                  </svg>
+                </button>
+              </div>
+              <p class="text-xs text-[var(--text-muted)]">${product.size} • ${product.price} ${STORE_CONFIG.currency}</p>
+
+              <div class="mt-2.5 flex items-center justify-between">
+                <!-- أزرار التحكم بالكمية -->
+                <div class="inline-flex items-center rounded-xl border border-[var(--border)] bg-[var(--surface)] overflow-hidden">
+                  <button
+                    type="button"
+                    onclick="updateCartQty('${product.id}', 1)"
+                    class="w-8 h-8 flex items-center justify-center text-[var(--text-main)] hover:bg-[var(--accent-light)] font-bold"
+                    aria-label="زيادة الكمية"
+                  >+</button>
+                  <span class="w-8 text-center text-sm font-extrabold text-[var(--text-main)] tabular-nums">${item.qty}</span>
+                  <button
+                    type="button"
+                    onclick="updateCartQty('${product.id}', -1)"
+                    class="w-8 h-8 flex items-center justify-center text-[var(--text-main)] hover:bg-[var(--accent-light)] font-bold"
+                    aria-label="تقليل الكمية"
+                  >−</button>
+                </div>
+
+                <span class="font-display text-lg font-extrabold text-[var(--primary-olive)]">
+                  ${subtotal} ${STORE_CONFIG.currency}
+                </span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openCartDrawer() {
+      const drawer = document.getElementById("cartDrawer");
+      const backdrop = document.getElementById("cartBackdrop");
+      const panel = document.getElementById("cartPanel");
+
+      drawer.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+
+      // تشغيل الحركة بسلاسة
+      requestAnimationFrame(() => {
+        backdrop.classList.remove("opacity-0");
+        panel.classList.remove("-translate-x-full");
+      });
+    }
+
+    function closeCartDrawer() {
+      const drawer = document.getElementById("cartDrawer");
+      const backdrop = document.getElementById("cartBackdrop");
+      const panel = document.getElementById("cartPanel");
+
+      backdrop.classList.add("opacity-0");
+      panel.classList.add("-translate-x-full");
+      document.body.style.overflow = "";
+
+      setTimeout(() => {
+        drawer.classList.add("hidden");
+      }, 300);
+    }
+
+    // =========================================================================
+    // 10) تجهيز رسالة الواتساب والتحقق من البيانات (WhatsApp Checkout)
+    // =========================================================================
+    function buildOrderMessage() {
+      const name = document.getElementById("customerName").value.trim();
+      const phone = document.getElementById("customerPhone").value.trim();
+      const address = document.getElementById("customerAddress").value.trim();
+      const notes = document.getElementById("customerNotes").value.trim();
+      const errorBox = document.getElementById("formErrorBox");
+
+      if (cart.length === 0) {
+        errorBox.textContent = "السلة فارغة! أضف عطراً واحداً على الأقل لإتمام الطلب.";
+        errorBox.classList.remove("hidden");
+        return null;
+      }
+
+      if (!name || !phone || !address) {
+        errorBox.textContent = "برجاء كتابة الاسم الكامل، رقم الموبايل، والعنوان بالتفصيل.";
+        errorBox.classList.remove("hidden");
+        return null;
+      }
+
+      if (phone.replace(/\D/g, "").length < 10) {
+        errorBox.textContent = "برجاء التأكد من إدخال رقم موبايل صحيح.";
+        errorBox.classList.remove("hidden");
+        return null;
+      }
+
+      errorBox.classList.add("hidden");
+
+      const { totalPrice } = getCartTotals();
+      const itemsText = cart.map((item, idx) => {
+        const product = PRODUCTS.find(p => p.id === item.id);
+        return `${idx + 1}. ${product.nameAr} (${product.size}) × ${item.qty} = ${product.price * item.qty} ${STORE_CONFIG.currency}`;
+      }).join("\n");
+
+      let message = `✨ *طلب جديد من متجر ${STORE_CONFIG.brandName}* ✨\n`;
+      message += `──────────────────\n`;
+      message += `🛍️ *العطور المطلوبة:*\n${itemsText}\n`;
+      message += `──────────────────\n`;
+      message += `💰 *الإجمالي:* ${totalPrice} ${STORE_CONFIG.currency} (+ مصاريف الشحن)\n\n`;
+      message += `👤 *الاسم:* ${name}\n`;
+      message += `📱 *الموبايل:* ${phone}\n`;
+      message += `📍 *العنوان:* ${address}\n`;
+      if (notes) {
+        message += `📝 *ملاحظات:* ${notes}\n`;
+      }
+
+      return message;
+    }
+
+    function openWhatsAppWithText(text) {
+      const cleanNumber = STORE_CONFIG.whatsappNumber.replace(/\D/g, "");
+      const url = `https://wa.me/${cleanNumber}?text=${encodeURIComponent(text)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    // نسخ نص الطلب للحافظة بأمان باستخدام execCommand
+    function copyTextFallback(text) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        showToast("تم نسخ تفاصيل الطلب بنجاح");
+      } catch (err) {
+        showToast("تعذر النسخ التلقائي، يمكنك الإرسال مباشرة عبر واتساب");
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // =========================================================================
+    // 11) إشعار Toast
+    // =========================================================================
+    function showToast(message) {
+      const container = document.getElementById("toastContainer");
+      const msgEl = document.getElementById("toastMessage");
+      msgEl.textContent = message;
+      container.classList.remove("hidden");
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        container.classList.add("hidden");
+      }, 2500);
+    }
+
+    // =========================================================================
+    // 12) تشغيل الأحداث عند تحميل الصفحة
+    // =========================================================================
+    document.addEventListener("DOMContentLoaded", () => {
+      initTheme();
+      loadCartFromStorage();
+      renderFilterButtons();
+      renderProducts();
+      updateCartUI();
+
+      // ضبط السنة وروابط التواصل في الفوتر والهيرو
+      document.getElementById("currentYear").textContent = new Date().getFullYear();
+      const waClean = STORE_CONFIG.whatsappNumber.replace(/\D/g, "");
+      const waDirectUrl = `https://wa.me/${waClean}?text=${encodeURIComponent(STORE_CONFIG.defaultGreeting)}`;
+
+      document.getElementById("footerWhatsappLink").href = waDirectUrl;
+      document.getElementById("footerInstagramLink").href = STORE_CONFIG.instagramUrl;
+      document.getElementById("heroWhatsappBtn").addEventListener("click", () => {
+        openWhatsAppWithText(STORE_CONFIG.defaultGreeting);
+      });
+
+      // أحداث فلاتر الأقسام
+      document.querySelectorAll(".filter-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.dataset.category;
+          renderFilterButtons();
+          renderProducts();
+        });
+      });
+
+      // أحداث فتح وإغلاق السلة
+      document.getElementById("openCartBtn").addEventListener("click", openCartDrawer);
+      document.getElementById("closeCartBtn").addEventListener("click", closeCartDrawer);
+      document.getElementById("cartBackdrop").addEventListener("click", closeCartDrawer);
+
+      // أحداث إغلاق نافذة التفاصيل
+      document.getElementById("closeDetailsBtn").addEventListener("click", closeDetailsModal);
+      document.getElementById("detailsBackdrop").addEventListener("click", closeDetailsModal);
+
+      // إغلاق النوافذ بزر Escape
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeDetailsModal();
+          closeCartDrawer();
+        }
+      });
+
+      // إرسال الطلب عبر واتساب
+      document.getElementById("checkoutForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const message = buildOrderMessage();
+        if (message) {
+          openWhatsAppWithText(message);
+          showToast("جاري تحويلك إلى واتساب لتأكيد الطلب...");
+        }
+      });
+
+      // زر نسخ تفاصيل الطلب
+      document.getElementById("copyOrderBtn").addEventListener("click", () => {
+        const message = buildOrderMessage();
+        if (message) {
+          copyTextFallback(message);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
